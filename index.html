@@ -50,7 +50,7 @@ h1{font-family:var(--display);font-weight:600;font-size:1.7rem;margin:0;letter-s
 h1 small{font-family:var(--ui);font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gameBtns{flex:none}
 #gameBtns .btn{flex:none;padding:8px 14px;font-size:.85rem}
-#themeBtn{flex:none;width:38px;padding:0;display:grid;place-items:center}#themeBtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#themeBtn,#histBtn{flex:none;width:38px;padding:0;display:grid;place-items:center}#themeBtn svg,#histBtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
 .seg button{flex:1;font:500 .9rem var(--ui);border:0;background:none;color:var(--muted);padding:7px 12px;border-radius:7px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
@@ -122,20 +122,41 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .levelpick small{font-weight:500;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .minirecs{width:min(320px,100%);margin:14px auto 0;display:grid;gap:4px;text-align:left}
 .minirecs .label{margin:0 0 2px}
-.minirecs button{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font:500 .82rem var(--ui);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.minirecs .labelrow .label{margin:0 0 2px}
+.minirecs button[data-act="rec"]{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font:500 .82rem var(--ui);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
 .minirecs em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--accent)}
 @media (min-width:761px){.minirecs{display:none}}
 .overlay .row{justify-content:center;flex-wrap:wrap}
 .record{display:inline-block;font-weight:700;color:var(--accent);margin-bottom:12px}
 .recs{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.85rem;font-variant-numeric:tabular-nums}
-.recs li{display:grid;grid-template-columns:1.4em 1fr auto auto;gap:10px;align-items:center;padding:6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.recs li .n{color:var(--muted)}
+.recs li{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:6px 8px 6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 .recs li b{font-weight:600}
-.recs li span.meta{color:var(--muted);font-size:.75rem}
-.recs li button{font:600 .72rem var(--ui);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
-.recs li button:disabled{opacity:.4;cursor:not-allowed}
+.recs .nm{display:grid;gap:1px;min-width:0;text-align:left;font:500 .85rem var(--ui);color:var(--ink);background:none;border:0;padding:0}
+.recs button.nm{cursor:pointer}
+.recs .nm>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recs .meta{color:var(--muted);font-size:.72rem}
+.recs .tag{font-size:.72rem;font-weight:600;color:var(--muted)}
+.recs .tag.on{color:var(--accent)}
+.recs li>button{font:600 .72rem var(--ui);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.recs li>button.ic{padding:2px 5px;display:grid;place-items:center}
+.recs li>button.ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.recs li>button:disabled{opacity:.4;cursor:not-allowed}
 .recs li.cur{border-color:var(--accent)}
 .recs .empty{display:block;color:var(--muted);background:none;border:1px dashed var(--line)}
+.recs .tries{grid-column:1/-1;margin:2px 0 0;padding:6px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:2px;font-size:.75rem;color:var(--muted)}
+.recs .tries li{display:grid;grid-template-columns:1fr auto;padding:0;border:0;background:none;gap:8px}
+.recs .tries b{color:var(--ink)}
+.labelrow{display:flex;justify-content:space-between;align-items:baseline}
+.linkbtn{font:600 .75rem var(--ui);color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;align-items:flex-start;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheetbox{width:min(520px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheethead h2{font-family:var(--display);font-weight:600;font-size:1.45rem;margin:0;line-height:1.1}
+.sheethead p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.sheethead .btn{flex:none;padding:7px 14px;font-size:.85rem}
+#histList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--surface);font:600 .85rem var(--ui);padding:9px 16px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
 .legend{flex:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.75rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
@@ -149,6 +170,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <header>
     <h1>Sudoku<small id="puzzleNo">Inget aktivt spel</small></h1>
     <div class="row" id="gameBtns">
+      <button class="btn ghost" id="histBtn" aria-label="Historik" title="Historik"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>
       <button class="btn ghost" id="themeBtn" aria-label="Tema"></button>
       <button class="btn" id="startBtn">Starta spel</button>
       <button class="btn ghost" id="pauseBtn" hidden>Paus</button>
@@ -157,7 +179,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </header>
   <div class="game">
     <div class="main">
-      <div class="stats"><span class="status" id="status"><i></i><span id="statusText">Ej startat</span></span><span>Fel <b id="mistakes">0</b>/3</span><span>Tid <b id="timer">0:00</b></span></div>
+      <div class="stats"><span class="status" id="status"><i></i><span id="statusText">Ej startat</span></span><span>Fel <b id="mistakes">0</b>/3</span><span>Tid <b id="timer">0:00</b></span><span id="bestWrap" hidden>Rekord <b id="bestTime"></b></span></div>
       <div class="boardbox"><div class="board" id="board" aria-label="Sudokubräde"></div></div>
       <div class="legend" aria-hidden="true"><span><i style="background:var(--peer)"></i>Ses av vald ruta</span><span><i style="background:var(--peer2)"></i>Ses av samma siffra / ifylld</span><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cand) 55%,transparent)"></i>Markerad för siffran</span></div>
     </div>
@@ -176,17 +198,26 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <button class="tool" id="hintBtn"><span class="badge" id="hintBadge">3</span><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Tips</button>
       </div>
       <div class="recwrap">
-        <div class="label" id="recLabel">Bästa tider</div>
+        <div class="labelrow"><div class="label">Senaste bräden</div><button class="linkbtn" data-act="hist">Visa alla</button></div>
         <ol class="recs" id="recs"></ol>
       </div>
       <p class="keys"><kbd>1</kbd>–<kbd>9</kbd> skriv · <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> flytta · <kbd>D</kbd> siffra · <kbd>N</kbd> kandidater · <kbd>E</kbd> exklusiv · <kbd>⌫</kbd> sudda · <kbd>Ctrl</kbd>+<kbd>Z</kbd> ångra · <kbd>H</kbd> tips · <kbd>P</kbd> paus · <kbd>Esc</kbd> avmarkera</p>
     </div>
   </div>
 </div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheetbox">
+    <div class="sheethead"><div><h2 id="sheetTitle">Historik</h2><p id="histSum"></p></div><button class="btn ghost" id="sheetClose">Stäng</button></div>
+    <div class="seg" role="group" aria-label="Filter" id="histFilter"><button data-f="all">Alla</button><button data-f="won">Lösta</button><button data-f="open">Olösta</button></div>
+    <ol class="recs" id="histList"></ol>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (()=>{
 const LEVELS=[{name:"Lätt",target:40},{name:"Medel",target:32},{name:"Svår",target:27},{name:"Expert",target:23}];
+const SLUG=["latt","medel","svar","expert"];
 const $=id=>document.getElementById(id);
 const local={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -233,7 +264,9 @@ function generate(seed,level){
 
 /* ---------- state ----------
    S.phase: "active" | "paused" | "won" | "gaveup".  S===null means no game. */
-let records={},lastResult=null;
+/* boards: every board ever played or received, keyed "level-seed":
+   {level,seed,best,bestAt,bestM,bestH,n (finished attempts),wins,last,tries:[{at,t,r:"won"|"gaveup"|"aborted",m,h}],shared} */
+let boards={},lastResult=null,pendingLink=null,histFilter="all",openKey=null;
 let multi=new Set(),dragging=false,maybeDeselect=false;
 function select(i){sel=i;multi=new Set(i>=0?[i]:[])}
 let S=null,level=1,sel=-1,mode="digit",history=[],armTimer=null;
@@ -245,19 +278,31 @@ const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
 const playing=()=>S&&S.phase==="active";
 
 /* ---------- persistence: this device only (localStorage) ---------- */
-function snapshotData(){return{state:S?JSON.stringify(S):"",level,records,savedAt:Date.now()}}
-function mergeRecords(r){
+function snapshotData(){return{state:S?JSON.stringify(S):"",level,boards,savedAt:Date.now()}}
+// Older versions kept only solved boards as `records`; fold them into `boards`.
+function migrateRecords(r){
   if(!r||typeof r!=="object")return;
-  for(const k in r){const a=r[k],b=records[k];if(!a||typeof a.best!=="number")continue;
-    if(!b)records[k]=a;else records[k]={...b,best:Math.min(a.best,b.best),plays:Math.max(a.plays||1,b.plays||1)}}
+  for(const k in r){const a=r[k];if(!a||typeof a.best!=="number"||boards[k])continue;
+    boards[k]={level:a.level,seed:a.seed,best:a.best,bestAt:a.at||null,bestM:a.mistakes,bestH:a.hints,n:a.plays||1,wins:a.plays||1,last:a.at||0,tries:[]}}
+}
+const keyOf=(l,s)=>l+"-"+s;
+function entry(l,s){return boards[keyOf(l,s)]||(boards[keyOf(l,s)]={level:l,seed:s,best:null,n:0,wins:0,last:Date.now(),tries:[]})}
+// Close the current attempt with a result and fold it into the board's history.
+function recordTry(r){
+  const e=entry(S.level,S.seed),now=Date.now(),prev=e.best;
+  e.n++;e.last=now;delete e.shared;
+  e.tries.unshift({at:now,t:S.time,r,m:S.mistakes,h:3-S.hints});if(e.tries.length>30)e.tries.length=30;
+  if(r==="won"){e.wins++;if(prev==null||S.time<prev){e.best=S.time;e.bestAt=now;e.bestM=S.mistakes;e.bestH=3-S.hints}}
+  return prev;
 }
 function save(){local.set("sudoku-v2",snapshotData())}
 function loadData(d){
   if(!d)return false;
   if(typeof d.level==="number")level=d.level;
-  mergeRecords(d.records);
+  if(d.boards&&typeof d.boards==="object")boards=d.boards;
+  migrateRecords(d.records);
   try{S=d.state?JSON.parse(d.state):null}catch(e){S=null}
-  if(S){S.excl=(S.excl||[]).length===81?S.excl.map(x=>Array.isArray(x)?x:(x?[x]:[])):Array.from({length:81},()=>[]);S.excl.forEach((x,i)=>{if(x.length){const n=S.notes[i];S.notes[i]=x.every(d=>n.includes(d))?[]:n.filter(d=>x.includes(d))}});select(S.puz.findIndex(v=>!v))}
+  if(S){S.excl=(S.excl||[]).length===81?S.excl.map(x=>Array.isArray(x)?x:(x?[x]:[])):Array.from({length:81},()=>[]);S.excl.forEach((x,i)=>{if(x.length){const n=S.notes[i];S.notes[i]=x.every(d=>n.includes(d))?[]:n.filter(d=>x.includes(d))}});select(S.puz.findIndex(v=>!v));entry(S.level,S.seed)}
   return true;
 }
 
@@ -265,7 +310,8 @@ function loadData(d){
 function startGame(lvl,seed){
   if(lvl!=null)level=lvl;
   if(seed==null)seed=Math.floor(Math.random()*9000)+1000;
-  const g=generate(seed,level);lastResult=null;
+  const g=generate(seed,level);lastResult=null;pendingLink=null;
+  const e=entry(level,seed);e.last=Date.now();delete e.shared;
   S={phase:"active",level,seed,puz:g.puz,sol:g.sol,val:g.puz.slice(),notes:Array.from({length:81},()=>[]),excl:Array.from({length:81},()=>[]),mistakes:0,hints:3,time:0,clues:g.clues,forgive:false};
   history=[];select(S.puz.findIndex(v=>!v));mode="digit";render();save();
 }
@@ -274,9 +320,9 @@ function resume(){if(S&&S.phase==="paused"){S.phase="active";render();save()}}
 function giveUp(){
   const b=$("giveupBtn");
   if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Bekräfta";clearTimeout(armTimer);armTimer=setTimeout(disarm,3000);return}
-  disarm();if(!S||!(S.phase==="active"||S.phase==="paused"))return;
-  S.phase="gaveup";render();save();
+  disarm();surrender();
 }
+function surrender(){if(!S||!(S.phase==="active"||S.phase==="paused"))return;S.phase="gaveup";recordTry("gaveup");render();save()}
 function disarm(){const b=$("giveupBtn");b.classList.remove("armed");b.textContent="Ge upp"}
 function endGame(){S=null;select(-1);history=[];render();save()}
 
@@ -319,9 +365,12 @@ function render(){
   ["undoBtn","eraseBtn","autoNotesBtn"].forEach(id=>$(id).disabled=!playing());
   $("hintBtn").disabled=!playing()||S.hints<=0;$("hintBadge").textContent=S?S.hints:3;
 
-  const lvl=S?S.level:level;
-  const locked=S&&(ph==="active"||ph==="paused");
-  renderRecords(lvl,locked);
+  const locked=!!S&&(ph==="active"||ph==="paused");
+  renderRecent(locked);
+  const cur=S&&boards[keyOf(S.level,S.seed)];
+  $("bestWrap").hidden=!(cur&&cur.best!=null);if(cur&&cur.best!=null)$("bestTime").textContent=fmt(cur.best);
+  $("histBtn").hidden=locked;
+  if(!$("sheet").hidden)renderHistory();
 
   const st={none:"Ej startat",active:"Aktivt spel",paused:"Pausat",won:"Löst",gaveup:"Gav upp"}[ph];
   $("status").dataset.p=ph;$("statusText").textContent=st;
@@ -336,31 +385,99 @@ function render(){
 
   board.querySelector(".overlay")?.remove();
   let o=null;
-  if(!S)o=`<div><h2>Nytt spel</h2><p>Välj svårighetsgrad för att starta.</p><div class="levelpick">${LEVELS.map((L,l)=>{const b=bestFor(l);return`<button data-act="start" data-l="${l}">${L.name}<small>${b!=null?"Bästa "+fmt(b):"Inget rekord"}</small></button>`}).join("")}</div>${miniRecs()}</div>`;
-  else if(ph==="paused")o=`<div><h2>Pausat</h2><p>${LEVELS[S.level].name} · ${fmt(S.time)} · klockan står still</p><button class="btn" data-act="resume">Fortsätt</button></div>`;
+  if(pendingLink){const pl=pendingLink,b=boards[keyOf(pl.l,pl.s)];
+    o=`<div><h2>Delat bräde</h2><p>${LEVELS[pl.l].name} · Bräde #${pl.s}${b&&b.best!=null?" · ditt rekord "+fmt(b.best):""}</p><p>Spelar du det nu avbryts ${LEVELS[S.level].name} #${S.seed} (${fmt(S.time)}). Det finns kvar i historiken.</p><div class="row"><button class="btn" data-act="linkplay">Spela nu</button><button class="btn ghost" data-act="linkskip">Senare</button></div></div>`}
+  else if(!S)o=`<div><h2>Nytt spel</h2><p>Välj svårighetsgrad för att starta.</p><div class="levelpick">${LEVELS.map((L,l)=>{const n=solvedFor(l);return`<button data-act="start" data-l="${l}">${L.name}<small>${n?n+" lösta":"Inga lösta än"}</small></button>`}).join("")}</div>${miniRecs()}</div>`;
+  else if(ph==="paused")o=`<div><h2>Pausat</h2><p>${LEVELS[S.level].name} · ${fmt(S.time)} · klockan står still</p><div class="row"><button class="btn" data-act="resume">Fortsätt</button><button class="btn ghost" data-act="share" data-l="${S.level}" data-seed="${S.seed}">Dela brädet</button></div></div>`;
   else if(ph==="won"){
-    const rec=records[S.level+"-"+S.seed];
-    const line=lastResult?(lastResult.isRecord?(lastResult.prevBest!=null?`Nytt rekord! Förra bästa ${fmt(lastResult.prevBest)}`:"Första lösningen av brädet"):`Rekord på brädet: ${fmt(lastResult.prevBest)}`):(rec?`Rekord på brädet: ${fmt(rec.best)}`:"");
-    o=`<div><h2>Löst!</h2><p>${LEVELS[S.level].name} · Bräde #${S.seed} på ${fmt(S.time)} · ${S.mistakes} fel · ${3-S.hints} tips</p>${line?`<span class="record">${line}</span>`:""}<div class="row"><button class="btn" data-act="new">Nytt spel</button><button class="btn ghost" data-act="replay">Spela brädet igen</button></div></div>`}
+    const rec=boards[keyOf(S.level,S.seed)];
+    const line=lastResult?(lastResult.isRecord?(lastResult.prevBest!=null?`Nytt rekord! Förra bästa ${fmt(lastResult.prevBest)}`:"Första lösningen av brädet"):`Rekord på brädet: ${fmt(lastResult.prevBest)}`):(rec&&rec.best!=null?`Rekord på brädet: ${fmt(rec.best)}`:"");
+    o=`<div><h2>Löst!</h2><p>${LEVELS[S.level].name} · Bräde #${S.seed} på ${fmt(S.time)} · ${S.mistakes} fel · ${3-S.hints} tips</p>${line?`<span class="record">${line}</span>`:""}<div class="row"><button class="btn" data-act="new">Nytt spel</button><button class="btn ghost" data-act="replay">Spela igen</button><button class="btn ghost" data-act="share" data-l="${S.level}" data-seed="${S.seed}">Dela</button></div></div>`}
   else if(ph==="active"&&S.mistakes>=3&&!S.forgive)o=`<div><h2>Tre fel</h2><p>Spela vidare eller ge upp och se lösningen.</p><div class="row"><button class="btn" data-act="cont">Spela vidare</button><button class="btn ghost" data-act="giveup">Ge upp</button></div></div>`;
   if(o){const el=document.createElement("div");el.className="overlay";el.innerHTML=o;board.appendChild(el)}
 }
 
+const recent=()=>Object.values(boards).sort((a,b)=>b.last-a.last);
+const dateFmt=t=>t?new Date(t).toLocaleDateString("sv-SE",{day:"numeric",month:"short"}):"";
+const SHARE_ICON='<svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const RESULT={won:"Löst",gaveup:"Gav upp",aborted:"Avbrutet"};
 function miniRecs(){
-  const list=Object.values(records).sort((a,b)=>b.level-a.level||a.best-b.best).slice(0,3);
+  const list=recent().slice(0,3);
   if(!list.length)return"";
-  return '<div class="minirecs"><div class="label">Bästa tider</div>'+list.map(r=>`<button data-act="rec" data-l="${r.level}" data-seed="${r.seed}"><span>${LEVELS[r.level].name} #${r.seed}</span><b>${fmt(r.best)}</b><em>Spela</em></button>`).join("")+"</div>";
+  return '<div class="minirecs"><div class="labelrow"><div class="label">Senaste bräden</div><button class="linkbtn" data-act="hist">Visa alla</button></div>'+list.map(r=>`<button data-act="rec" data-l="${r.level}" data-seed="${r.seed}"><span>${LEVELS[r.level].name} #${r.seed}</span><b>${r.best!=null?fmt(r.best):"–"}</b><em>Spela</em></button>`).join("")+"</div>";
 }
-function bestFor(l){let b=null;for(const k in records){const r=records[k];if(r.level===l&&(b==null||r.best<b))b=r.best}return b}
-function renderRecords(l,locked){
-  $("recLabel").textContent="Bästa tider · "+LEVELS[l].name;
-  const list=Object.values(records).filter(r=>r.level===l).sort((a,b)=>a.best-b.best).slice(0,5);
-  const ol=$("recs");
-  if(!list.length){ol.innerHTML='<li class="empty">Inga lösta bräden än på den här nivån.</li>';return}
-  const d=t=>new Date(t).toLocaleDateString("sv-SE",{day:"numeric",month:"short"});
-  ol.innerHTML=list.map((r,i)=>`<li class="${S&&S.seed===r.seed&&S.level===r.level?"cur":""}"><span class="n">${i+1}</span><span>#${r.seed} <span class="meta">${r.at?d(r.at):""}${r.plays>1?" · "+r.plays+" ggr":""}</span></span><b>${fmt(r.best)}</b><button data-seed="${r.seed}" data-l="${r.level}" ${locked?"disabled":""}>Spela</button></li>`).join("");
+function solvedFor(l){let n=0;for(const k in boards){const b=boards[k];if(b.level===l&&b.wins)n++}return n}
+// One board as a list row. `full` adds attempt count and the expandable attempt list (history sheet).
+function rowHTML(b,locked,full){
+  const k=keyOf(b.level,b.seed),isCur=!!S&&S.level===b.level&&S.seed===b.seed,live=isCur&&locked;
+  const status=live?'<span class="tag on">Pågår</span>':b.best!=null?`<b>${fmt(b.best)}</b>`:`<span class="tag">${b.n?"Ej löst":"Ny"}</span>`;
+  const meta=[dateFmt(b.last),b.n?b.n+" försök":"",b.shared&&!b.n?"delad med dig":""].filter(Boolean).join(" · ");
+  const canOpen=full&&b.tries&&b.tries.length,open=canOpen&&openKey===k;
+  const name=`<span><b>${LEVELS[b.level].name}</b> #${b.seed}</span><span class="meta">${meta}</span>`;
+  const play=live?`<button data-act="resume">Fortsätt</button>`:`<button data-act="play" data-l="${b.level}" data-seed="${b.seed}" ${locked?"disabled":""}>Spela</button>`;
+  const tries=open?'<ol class="tries">'+b.tries.slice(0,10).map(t=>`<li><span>${dateFmt(t.at)} · ${RESULT[t.r]||""}${t.r==="won"?` · ${t.m} fel · ${t.h} tips`:""}</span><b>${fmt(t.t)}</b></li>`).join("")+"</ol>":"";
+  return `<li class="${isCur?"cur":""}">${canOpen?`<button class="nm" data-act="more" data-k="${k}" aria-expanded="${open}">${name}</button>`:`<span class="nm">${name}</span>`}${status}<button class="ic" data-act="share" data-l="${b.level}" data-seed="${b.seed}" aria-label="Dela bräde" title="Dela">${SHARE_ICON}</button>${play}${tries}</li>`;
 }
-$("recs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;startGame(+b.dataset.l,+b.dataset.seed)});
+function renderRecent(locked){
+  const list=recent().slice(0,5),ol=$("recs");
+  ol.innerHTML=list.length?list.map(b=>rowHTML(b,locked,false)).join(""):'<li class="empty">Inga spelade bräden än.</li>';
+}
+function renderHistory(){
+  const locked=!!S&&(S.phase==="active"||S.phase==="paused");
+  const all=recent(),won=all.filter(b=>b.best!=null).length;
+  $("histSum").textContent=all.length?`${all.length} bräden · ${won} lösta`:"";
+  [...$("histFilter").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===histFilter));
+  const list=all.filter(b=>histFilter==="all"||(histFilter==="won"?b.best!=null:b.best==null));
+  const empty={all:"Inga spelade bräden än.",won:"Inga lösta bräden än.",open:"Inga olösta bräden – snyggt."}[histFilter];
+  $("histList").innerHTML=list.length?list.map(b=>rowHTML(b,locked,true)).join(""):`<li class="empty">${empty}</li>`;
+}
+function openHistory(){pause();$("sheet").hidden=false;renderHistory();$("sheetClose").focus()}
+function closeHistory(){$("sheet").hidden=true;openKey=null}
+
+/* ---------- sharing: a board is fully described by level + seed ---------- */
+const linkFor=(l,s)=>location.origin+location.pathname+"#"+SLUG[l]+"-"+s;
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function shareBoard(l,s){
+  const url=linkFor(l,s),b=boards[keyOf(l,s)];
+  const text=b&&b.best!=null?`Sudoku ${LEVELS[l].name} #${s} – jag klarade det på ${fmt(b.best)}. Slår du det?`:`Sudoku ${LEVELS[l].name} #${s}`;
+  if(navigator.share){navigator.share({title:"Sudoku",text,url}).catch(()=>{});return}
+  const fallback=()=>window.prompt("Kopiera länken",url);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast("Länk kopierad"),fallback);else fallback();
+}
+function parseLink(h){
+  const m=/^#([a-z]+|[0-3])-(\d{1,6})$/i.exec(h||"");if(!m)return null;
+  const l=/^\d$/.test(m[1])?+m[1]:SLUG.indexOf(m[1].toLowerCase()),s=+m[2];
+  return l>=0&&s>0?{l,s}:null;
+}
+function handleLink(){
+  const pl=parseLink(location.hash);if(!pl)return;
+  window.history.replaceState(null,"",location.pathname+location.search);
+  closeHistory();
+  if(S&&S.level===pl.l&&S.seed===pl.s){render();return}
+  if(S&&(S.phase==="active"||S.phase==="paused")){
+    const e=entry(pl.l,pl.s);if(!e.n)e.shared=true;e.last=Date.now();
+    if(S.phase==="active")S.phase="paused";pendingLink=pl;render();save();return}
+  startGame(pl.l,pl.s);
+}
+// Shared handler for every [data-act] that is about a board (lists, overlays, sheet).
+function boardAct(a){
+  const act=a.dataset.act,l=+a.dataset.l,s=+a.dataset.seed;
+  if(act==="share"){shareBoard(l,s);return true}
+  if(act==="hist"){openHistory();return true}
+  if(act==="more"){openKey=openKey===a.dataset.k?null:a.dataset.k;renderHistory();return true}
+  if(act==="play"||act==="rec"){if(a.disabled)return true;closeHistory();startGame(l,s);return true}
+  if(act==="resume"){closeHistory();resume();return true}
+  return false;
+}
+$("recs").addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(a)boardAct(a)});
+$("recs").parentElement.querySelector('[data-act="hist"]').addEventListener("click",openHistory);
+$("histList").addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(a)boardAct(a)});
+$("histFilter").addEventListener("click",e=>{const b=e.target.closest("button");if(b){histFilter=b.dataset.f;openKey=null;renderHistory()}});
+$("sheetClose").onclick=closeHistory;
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeHistory()});
+$("histBtn").onclick=openHistory;
+addEventListener("hashchange",handleLink);
 
 /* ---------- moves ---------- */
 function snap(){history.push({val:S.val.slice(),notes:S.notes.map(n=>n.slice()),excl:S.excl.map(x=>x.slice()),mistakes:S.mistakes});if(history.length>200)history.shift()}
@@ -368,11 +485,8 @@ function clearDigitFromPeers(i,d){PEERS[i].forEach(p=>{let k=S.notes[p].indexOf(
 function checkWin(){
   if(!S.val.every((x,i)=>x===S.sol[i]))return;
   S.phase="won";
-  const k=S.level+"-"+S.seed,prev=records[k];
-  const isRecord=!prev||S.time<prev.best;
-  lastResult={isRecord,prevBest:prev?prev.best:null};
-  records[k]={level:S.level,seed:S.seed,best:prev?Math.min(prev.best,S.time):S.time,plays:(prev?prev.plays||1:0)+1,at:isRecord?Date.now():prev.at,
-    mistakes:isRecord?S.mistakes:prev.mistakes,hints:isRecord?3-S.hints:prev.hints};
+  const prev=recordTry("won");
+  lastResult={isRecord:prev==null||S.time<prev,prevBest:prev};
 }
 function input(d){
   if(!playing()||sel<0)return;
@@ -411,11 +525,13 @@ function setMode(m){if(!playing())return;mode=mode===m&&m!=="digit"?"digit":m;re
 board.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");
   if(a){const act=a.dataset.act;
-    if(act==="start")startGame(+a.dataset.l);if(act==="resume")resume();if(act==="new")endGame();
-    if(act==="rec"){startGame(+a.dataset.l,+a.dataset.seed);return}
+    if(boardAct(a))return;
+    if(act==="start")startGame(+a.dataset.l);if(act==="new")endGame();
     if(act==="replay")startGame(S.level,S.seed);
     if(act==="cont"){S.forgive=true;render();save()}
-    if(act==="giveup"){S.phase="gaveup";render();save()}
+    if(act==="giveup")surrender();
+    if(act==="linkplay"){const pl=pendingLink;recordTry("aborted");startGame(pl.l,pl.s)}
+    if(act==="linkskip"){pendingLink=null;render();save()}
     return}
 });
 board.addEventListener("touchmove",e=>{if(!e.target.closest(".overlay"))e.preventDefault()},{passive:false});
@@ -444,6 +560,8 @@ $("giveupBtn").onclick=giveUp;
 document.addEventListener("keydown",e=>{
   if(e.target.closest("input,textarea"))return;
   const k=e.key,lk=k.toLowerCase();
+  if(!$("sheet").hidden){if(k==="Escape")closeHistory();return}
+  if(pendingLink)return;
   if((e.ctrlKey||e.metaKey)&&lk==="z"){e.preventDefault();undo();return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(lk==="p"){S&&S.phase==="paused"?resume():pause();return}
@@ -475,6 +593,7 @@ $("themeBtn").onclick=()=>{theme={system:"light",light:"dark",dark:"system"}[the
 /* ---------- boot ---------- */
 loadData(local.get("sudoku-v2"));
 render();
+handleLink();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
