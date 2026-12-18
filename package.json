@@ -1,0 +1,13 @@
+{
+  "name": "sudoku",
+  "private": true,
+  "description": "Dev tooling only. The app itself has no build step and no runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "check": "node tests/check.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

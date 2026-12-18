@@ -11,3 +11,5 @@ solved/unsolved, and "Spela" to retry any board. Share a board as a link like
 `https://maglo.github.io/sudoku/#medel-1234`: the board is fully defined by level + number.
 
 Updating: change the files and bump `VERSION` in `sw.js`, otherwise phones keep the old copy.
+
+Development: see `CLAUDE.md`. `npm install && npm run check && npm test` runs the same checks as CI.
