@@ -34,6 +34,10 @@ try {
     await page.click("#sheetClose");
   });
 
+  await run("launch screen goes away once the game has rendered", async () => {
+    await page.waitForSelector("#boot", { state: "detached", timeout: 3000 });
+  });
+
   await run("page cannot zoom or scroll", async () => {
     assert.match(await page.getAttribute('meta[name="viewport"]', "content"), /maximum-scale=1/);
     for (const sel of ["#pad button", "#hintBtn", "#startBtn"])
