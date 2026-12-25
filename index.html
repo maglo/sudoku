@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Sudoku</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -40,7 +40,7 @@ body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}
   --bg:#12181e; --surface:#1a222a; --ink:#e3e8ed; --muted:#9aa6b2; --line:#2f3a45; --thick:#8a99a7; --cell:#2c3844; --grid:#4a5765;
   --accent:#6fc1ad; --accent-soft:#1f3a35; --peer:#151b21; --peer2:#1d252d; --cand:#6fc1ad; --same:#2a4a43; --err:#f08a84; --err-soft:#3d2224; --given:#e3e8ed; --user:#6fc1ad;
   --excl:#c3a3ec; --excl-soft:#2e2540; color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box;touch-action:manipulation}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -579,6 +579,12 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S)save()});
 addEventListener("pagehide",()=>{if(S)save()});
+/* The page itself never zooms or scrolls (iOS ignores user-scalable=no and double-tap-zooms
+   on fast taps, e.g. on disabled pad buttons). Only real scroll containers may scroll. */
+const scrollable=el=>{for(;el&&el!==document.body;el=el.parentElement){const o=getComputedStyle(el).overflowY;if((o==="auto"||o==="scroll")&&el.scrollHeight>el.clientHeight)return true}return false};
+document.addEventListener("touchmove",e=>{if(e.touches.length>1||!scrollable(e.target))e.preventDefault()},{passive:false});
+["gesturestart","gesturechange","dblclick"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+addEventListener("scroll",()=>{if(scrollX||scrollY)scrollTo(0,0)});
 
 /* ---------- theme ---------- */
 const ICONS={system:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',

@@ -34,6 +34,13 @@ try {
     await page.click("#sheetClose");
   });
 
+  await run("page cannot zoom or scroll", async () => {
+    assert.match(await page.getAttribute('meta[name="viewport"]', "content"), /maximum-scale=1/);
+    for (const sel of ["#pad button", "#hintBtn", "#startBtn"])
+      assert.equal(await page.$eval(sel, el => getComputedStyle(el).touchAction), "manipulation", sel);
+    assert.equal(await page.$eval("#board", el => getComputedStyle(el).touchAction), "none");
+  });
+
   await run("starts a game and gives up", async () => {
     await page.click('[data-act="start"][data-l="0"]');
     assert.equal(await page.getAttribute("#status", "data-p"), "active");
